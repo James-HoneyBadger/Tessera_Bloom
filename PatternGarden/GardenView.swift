@@ -2,7 +2,7 @@ import SwiftUI
 import Combine
 
 struct GardenView: View {
-    @State private var garden = Garden.starter()
+    @State private var garden = GardenStorage.load(columns: 40, rows: 48)
     @State private var running = true
     @State private var seed = Seed.bloom
     @State private var lastPlant: Int?
@@ -39,10 +39,11 @@ struct GardenView: View {
             if running && scenePhase == .active { garden.step() }
         }
         .onAppear { if reduceMotion { running = false } }
+        .onChange(of: scenePhase) { _, phase in if phase != .active { GardenStorage.save(garden) } }
         .onChange(of: reduceMotion) { _, value in if value { running = false } }
         .confirmationDialog("Start a fresh garden?", isPresented: $showClear, titleVisibility: .visible) {
-            Button("Fresh garden") { garden = Garden.starter(); lastPlant = nil }
-            Button("Empty garden") { garden.clear(); lastPlant = nil }
+            Button("Fresh garden") { garden = Garden.starter(); lastPlant = nil; GardenStorage.save(garden) }
+            Button("Empty garden") { garden.clear(); lastPlant = nil; GardenStorage.save(garden) }
             Button("Cancel", role: .cancel) {}
         }
     }
@@ -111,15 +112,17 @@ struct GardenView: View {
                             let i = garden.index(x,y)
                             if i != lastPlant { garden.plant(seed,x:x,y:y); lastPlant = i }
                         }
-                        .onEnded { _ in lastPlant = nil })
+                        .onEnded { _ in lastPlant = nil; GardenStorage.save(garden) })
             }
         }
         .accessibilityElement(children: .ignore)
         .accessibilityLabel("Living pattern garden")
+        .accessibilityIdentifier("garden")
+        .accessibilityValue(running ? "Growing" : "\(garden.population) living cells")
         .accessibilityHint("Double tap to plant the selected seed.")
         .accessibilityAddTraits(.isButton)
         .accessibilityAction {
-            garden.plant(seed,x:Int.random(in:0..<garden.columns),y:Int.random(in:0..<garden.rows))
+            garden.plant(seed,x:Int.random(in:0..<garden.columns),y:Int.random(in:0..<garden.rows)); GardenStorage.save(garden)
         }
     }
 
@@ -151,7 +154,7 @@ struct GardenView: View {
     private var controls: some View {
         HStack(spacing: 12) {
             Button {
-                running.toggle()
+                running.toggle(); GardenStorage.save(garden)
             } label: {
                 Label(running ? "Pause" : "Grow", systemImage: running ? "pause.fill" : "play.fill")
                     .font(.headline)
@@ -175,7 +178,7 @@ struct GardenView: View {
 
     private func symbol(_ seed: Seed) -> String {
         switch seed {
-        case .bloom: return "flower"
+        case .bloom: return "leaf.fill"
         case .wander: return "sparkle"
         case .sprinkle: return "sparkles"
         }

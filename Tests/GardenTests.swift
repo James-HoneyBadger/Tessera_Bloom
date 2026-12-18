@@ -38,6 +38,11 @@ import Foundation
         for _ in 0..<300 { block.step() }
         precondition(block.age[block.index(3,3)] == 255)
         precondition(Garden.starter().population > 0)
-        print("PASS: still life, oscillator, glider, edge wrap, death, seeds, clearing, age saturation, starter garden")
+        let saved = try! JSONEncoder().encode(block)
+        precondition(GardenStorage.decode(saved, columns: 8, rows: 8)?.cells == block.cells)
+        precondition(GardenStorage.decode(saved, columns: 22, rows: 22) == nil)
+        precondition(GardenStorage.decode(Data("broken".utf8), columns: 8, rows: 8) == nil)
+        precondition(Garden.starter(columns: 22, rows: 22).population > 0)
+        print("PASS: persistence round trip, corrupt data fallback, Watch garden,  still life, oscillator, glider, edge wrap, death, seeds, clearing, age saturation, starter garden")
     }
 }

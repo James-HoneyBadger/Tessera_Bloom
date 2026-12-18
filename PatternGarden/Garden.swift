@@ -5,14 +5,14 @@ enum Seed: String, CaseIterable, Identifiable {
     var id: String { rawValue }
     var offsets: [(Int, Int)] {
         switch self {
-        case .bloom: return [(0,-1),(-1,0),(0,0),(1,0),(0,1),(1,1),(-1,-1)]
+        case .bloom: return [(0,-1),(1,-1),(-1,0),(0,0),(0,1)]
         case .wander: return [(0,-1),(1,0),(-1,1),(0,1),(1,1)]
         case .sprinkle: return [(-2,-1),(0,-2),(1,-1),(-1,0),(0,0),(2,0),(-2,2),(0,2),(1,2)]
         }
     }
 }
 
-struct Garden {
+struct Garden: Codable {
     let columns: Int
     let rows: Int
     private(set) var cells: [Bool]
@@ -60,13 +60,38 @@ struct Garden {
         cells = next
         age = nextAge
     }
-    static func starter() -> Garden {
-        var g = Garden()
-        g.plant(.bloom, x: 10, y: 12)
-        g.plant(.wander, x: 26, y: 8)
-        g.plant(.sprinkle, x: 20, y: 25)
-        g.plant(.bloom, x: 29, y: 34)
-        g.plant(.wander, x: 8, y: 37)
+    static func starter(columns: Int = 40, rows: Int = 48) -> Garden {
+        var g = Garden(columns: columns, rows: rows)
+        g.plant(.bloom, x: columns/4, y: rows/4)
+        g.plant(.wander, x: columns*2/3, y: rows/6)
+        g.plant(.sprinkle, x: columns/2, y: rows/2)
+        g.plant(.bloom, x: columns*3/4, y: rows*3/4)
+        g.plant(.wander, x: columns/5, y: rows*3/4)
+        g.plant(.sprinkle, x: columns*4/5, y: rows/3)
+        g.plant(.bloom, x: columns/3, y: rows*4/5)
         return g
+    }
+}
+
+enum GardenStorage {
+    static func decode(_ data: Data, columns: Int, rows: Int) -> Garden? {
+        guard let garden = try? JSONDecoder().decode(Garden.self, from: data),
+              garden.columns == columns, garden.rows == rows,
+              garden.cells.count == columns * rows, garden.age.count == garden.cells.count,
+              zip(garden.cells, garden.age).allSatisfy({ $0 == ($1 > 0) }) else { return nil }
+        return garden
+    }
+    static func location() throws -> URL {
+        let folder = try FileManager.default.url(for: .applicationSupportDirectory, in: .userDomainMask, appropriateFor: nil, create: true)
+        return folder.appendingPathComponent("garden-v1.json")
+    }
+    static func load(columns: Int, rows: Int) -> Garden {
+        if let url = try? location(), let data = try? Data(contentsOf: url),
+           let restored = decode(data, columns: columns, rows: rows) { return restored }
+        return Garden.starter(columns: columns, rows: rows)
+    }
+    static func save(_ garden: Garden) {
+        do { try JSONEncoder().encode(garden).write(to: location(), options: .atomic) }
+        catch { NSLog("Pattern Garden: unable to save local garden") }
     }
 }

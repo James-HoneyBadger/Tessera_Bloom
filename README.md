@@ -1,15 +1,14 @@
 # Pattern Garden
 
-A small iPhone and iPad app for playing with living patterns. Choose a seed,
-touch the garden, and watch it change. Pause whenever you like, or start over.
+A little garden of living patterns for iPhone, iPad and Apple Watch. Choose a
+seed, touch the garden and see what grows. Pause when you like or start fresh.
 
-This is an independent consumer app, not a replacement for TesseraGrid Lab.
-It uses the familiar Conway cellular-automaton rule internally, with a wrapping
-garden and a calm, colorful presentation. No accounts, network services,
-advertising, or purchases are implemented in this prototype.
+The Watch edition is a smaller, independently saved garden: tap to plant,
+pause/resume or start over. No account, network connection, advertisements,
+subscriptions or in-app purchases are used. Gardens are stored on the device.
 
-Open PatternGarden.xcodeproj in Xcode. The initial target is iOS 17 or later.
-Run the engine checks with `Tests/run.sh`.
+Open PatternGarden.xcodeproj in Xcode. Minimum versions: iOS 17, watchOS 10.
+Run the engine checks with `Tests/run.sh`, and the iPhone interaction test
+using the PatternGarden scheme on an iOS simulator.
 
-Status: initial prototype; physical-device testing, accessibility review,
-persistence and App Store preparation remain future work.
+An independent app; TesseraGrid Lab remains the scientific tool.

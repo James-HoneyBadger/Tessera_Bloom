@@ -1,0 +1,10 @@
+name: Garden engine regression
+on:
+  push:
+  pull_request:
+jobs:
+  engine:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: Tests/run.sh
