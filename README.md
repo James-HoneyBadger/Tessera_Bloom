@@ -12,3 +12,7 @@ Run the engine checks with `Tests/run.sh`, and the iPhone interaction test
 using the PatternGarden scheme on an iOS simulator.
 
 An independent app; TesseraGrid Lab remains the scientific tool.
+
+## Licensing
+
+Original software and project documentation are MIT; artwork and marks are excluded. See [NOTICE.md](NOTICE.md).
