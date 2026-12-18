@@ -30,8 +30,9 @@
   IPA integrity and both Apple Distribution signatures verified.
 - Physical iPhone: development app installed. Launch was blocked by lock
   screen; hands-on verification remains.
-- Physical Watch: first install blocked by provisioning profile; targeted
-  development provisioning retry is in progress.
+- Physical Watch: first install blocked by provisioning profile. Targeted
+  Watch-device development provisioning build passed; install and launch
+  confirmed on physical Apple Watch Series 12. Hands-on touch test pending.
 - Pending: hands-on physical device, VoiceOver/Dynamic Type/rotation and
   real-world usability check; store record, pricing and age questionnaire,
   Apple processing/validation. No upload or submission performed.
