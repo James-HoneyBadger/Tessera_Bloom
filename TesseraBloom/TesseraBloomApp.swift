@@ -1,7 +1,7 @@
 import SwiftUI
 
 @main
-struct PatternGardenApp: App {
+struct TesseraBloomApp: App {
     var body: some Scene {
         WindowGroup { GardenView() }
     }

@@ -40,3 +40,20 @@
 The store screenshot originals are in Docs/Screenshots. The archive, IPA,
 test results and build logs are retained on the Studio external SSD under
 Build-Cache/PatternGarden. Distribution artifacts are not in public Git.
+
+## 2026-12-18 — Tessera Bloom 1.0 build 2 refinement candidate
+- Public-facing name, Xcode project, targets, schemes, app display names and
+  documentation aligned. Existing bundle identifiers and `garden-v1.json`
+  path intentionally retained. Previous build 1 evidence remains historical.
+- Engine regression: pass, including all five seeds, continuous stroke
+  interpolation, stable/oscillating seeds, and previous-valid backup recovery.
+- iPhone 18 Pro (iOS 27.3): two UI tests passed, zero failures, including
+  planting, undo, pause and state restoration, seed, pace and palette choices.
+- iPad Pro 13-inch M5 (iOS 27.3): same two UI tests passed, zero failures.
+- Watch Series 12 46mm (watchOS 27.3): simulator install and launch passed;
+  screenshot reviewed; hands-on interactions still require verification.
+- Unsigned Release device build passed; both embedded product identifiers,
+  display names, build 2 and privacy manifests checked. No data collection.
+- Docs/Screenshots replaced with new simulator captures, not store marketing
+  composites. Physical-device, rotation, accessibility and App Store
+  qualification remain open for this build. No archive, upload or submission.

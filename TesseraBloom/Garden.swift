@@ -1,13 +1,15 @@
 import Foundation
 
 enum Seed: String, CaseIterable, Identifiable {
-    case bloom = "Bloom", wander = "Wander", sprinkle = "Sprinkle"
+    case bloom = "Bloom", wander = "Wander", sprinkle = "Sprinkle", island = "Island", ripple = "Ripple"
     var id: String { rawValue }
     var offsets: [(Int, Int)] {
         switch self {
         case .bloom: return [(0,-1),(1,-1),(-1,0),(0,0),(0,1)]
         case .wander: return [(0,-1),(1,0),(-1,1),(0,1),(1,1)]
         case .sprinkle: return [(-2,-1),(0,-2),(1,-1),(-1,0),(0,0),(2,0),(-2,2),(0,2),(1,2)]
+        case .island: return [(0,0),(1,0),(0,1),(1,1)]
+        case .ripple: return [(-1,0),(0,0),(1,0)]
         }
     }
 }
@@ -35,6 +37,21 @@ struct Garden: Codable {
     }
     mutating func plant(_ seed: Seed, x: Int, y: Int) {
         for (dx,dy) in seed.offsets { set(x+dx,y+dy) }
+    }
+    // Fill the gaps between touch samples without changing the seed or Life rule.
+    mutating func plantStroke(_ seed: Seed, fromX: Int, fromY: Int, toX: Int, toY: Int) {
+        guard (0..<columns).contains(fromX), (0..<columns).contains(toX),
+              (0..<rows).contains(fromY), (0..<rows).contains(toY) else { return }
+        var x = fromX, y = fromY
+        let dx = abs(toX - x), dy = -abs(toY - y)
+        let sx = x < toX ? 1 : -1, sy = y < toY ? 1 : -1
+        var error = dx + dy
+        while x != toX || y != toY {
+            let twice = 2 * error
+            if twice >= dy { error += dy; x += sx }
+            if twice <= dx { error += dx; y += sy }
+            plant(seed, x: x, y: y)
+        }
     }
     mutating func clear() {
         cells = Array(repeating: false, count: cells.count)
@@ -86,12 +103,25 @@ enum GardenStorage {
         return folder.appendingPathComponent("garden-v1.json")
     }
     static func load(columns: Int, rows: Int) -> Garden {
-        if let url = try? location(), let data = try? Data(contentsOf: url),
-           let restored = decode(data, columns: columns, rows: rows) { return restored }
+        if let url = try? location() { return load(from: url, columns: columns, rows: rows) }
         return Garden.starter(columns: columns, rows: rows)
     }
+    static func load(from url: URL, columns: Int, rows: Int) -> Garden {
+        for candidate in [url, url.appendingPathExtension("backup")] {
+            if let data = try? Data(contentsOf: candidate),
+               let restored = decode(data, columns: columns, rows: rows) { return restored }
+        }
+        return Garden.starter(columns: columns, rows: rows)
+    }
+    static func save(_ garden: Garden, to url: URL) throws {
+        if let previous = try? Data(contentsOf: url),
+           decode(previous, columns: garden.columns, rows: garden.rows) != nil {
+            try previous.write(to: url.appendingPathExtension("backup"), options: .atomic)
+        }
+        try JSONEncoder().encode(garden).write(to: url, options: .atomic)
+    }
     static func save(_ garden: Garden) {
-        do { try JSONEncoder().encode(garden).write(to: location(), options: .atomic) }
-        catch { NSLog("Pattern Garden: unable to save local garden") }
+        do { try save(garden, to: location()) }
+        catch { NSLog("Tessera Bloom: unable to save local garden") }
     }
 }

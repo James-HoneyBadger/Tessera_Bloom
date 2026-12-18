@@ -11,7 +11,7 @@ pixels={(3,5):'#9ED4A9',(3,4):'#9ED4A9',(3,3):'#A1D9AE',(2,3):'#8CCB96',(1,2):'#
 for (x,y),c in pixels.items():
     left=188+x*92; top=146+y*92
     d.rounded_rectangle((left,top,left+79,top+79), radius=19, fill=c)
-for parent,platform in [('PatternGarden','ios'),('PatternGardenWatch','watchos')]:
+for parent,platform in [('TesseraBloom','ios'),('TesseraBloomWatch','watchos')]:
     base=Path(parent)/'Assets.xcassets'
     dest=base/'AppIcon.appiconset'
     dest.mkdir(parents=True,exist_ok=True)

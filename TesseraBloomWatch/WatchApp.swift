@@ -1,13 +1,14 @@
 import SwiftUI
 import Combine
 
-@main struct PatternGardenWatchApp: App {
+@main struct TesseraBloomWatchApp: App {
     var body: some Scene { WindowGroup { WatchGardenView() } }
 }
 
 struct WatchGardenView: View {
     @State private var garden = GardenStorage.load(columns: 24, rows: 14)
-    @State private var running = true
+    @AppStorage("bloom.running") private var running = true
+    @State private var saveTicks = 0
     @State private var showNew = false
     @Environment(\.scenePhase) private var phase
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
@@ -15,7 +16,7 @@ struct WatchGardenView: View {
     private let colors: [Color] = [.yellow, .pink, .mint, .green]
     var body: some View {
         VStack(spacing: 6) {
-            Text("Tap to plant").font(.caption2).foregroundStyle(.secondary)
+            Text(running ? "Tap to plant" : "Paused · tap to plant").font(.caption2).foregroundStyle(.secondary)
             GeometryReader { proxy in
                 Canvas { context, size in
                     let w = size.width / CGFloat(garden.columns), h = size.height / CGFloat(garden.rows)
@@ -34,13 +35,16 @@ struct WatchGardenView: View {
                 .clipShape(RoundedRectangle(cornerRadius: 12))
                 .contentShape(Rectangle())
                 .gesture(DragGesture(minimumDistance: 0).onEnded { value in
-                    guard proxy.size.width > 0, proxy.size.height > 0 else { return }
+                    guard proxy.size.width > 0, proxy.size.height > 0,
+                          value.location.x >= 0, value.location.y >= 0,
+                          value.location.x < proxy.size.width, value.location.y < proxy.size.height else { return }
                     let x = Int(value.location.x / proxy.size.width * CGFloat(garden.columns))
                     let y = Int(value.location.y / proxy.size.height * CGFloat(garden.rows))
                     guard x >= 0, y >= 0, x < garden.columns, y < garden.rows else { return }
                     plant(x,y)
                 })
-                .accessibilityLabel("Pattern garden")
+                .accessibilityLabel("Tessera Bloom garden")
+                .accessibilityValue(running ? "Growing" : "Paused, \(garden.population) living cells")
                 .accessibilityHint("Double tap to plant a seed")
                 .accessibilityAddTraits(.isButton)
                 .accessibilityAction { plant(Int.random(in: 0..<garden.columns), Int.random(in: 0..<garden.rows)) }
@@ -58,7 +62,13 @@ struct WatchGardenView: View {
             }
         }
         .padding(.horizontal, 3)
-        .onReceive(timer) { _ in if running && phase == .active { garden.step() } }
+        .onReceive(timer) { _ in
+            if running && phase == .active {
+                garden.step()
+                saveTicks += 1
+                if saveTicks >= 15 { saveTicks = 0; GardenStorage.save(garden) }
+            }
+        }
         .onAppear { if reduceMotion { running = false } }
         .onChange(of: reduceMotion) { _, value in if value { running = false } }
         .onChange(of: phase) { _, value in if value != .active { GardenStorage.save(garden) } }
