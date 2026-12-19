@@ -50,7 +50,7 @@ struct GardenView: View {
 
     private var header: some View {
         VStack(alignment: .leading, spacing: 5) {
-            Text("Pattern Garden")
+            Text("Tessera Bloom")
                 .font(.system(.largeTitle, design: .serif).weight(.semibold))
                 .accessibilityAddTraits(.isHeader)
             Text("Touch the garden to plant a pattern and watch it grow.")

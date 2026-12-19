@@ -40,7 +40,7 @@ struct WatchGardenView: View {
                     guard x >= 0, y >= 0, x < garden.columns, y < garden.rows else { return }
                     plant(x,y)
                 })
-                .accessibilityLabel("Pattern garden")
+                .accessibilityLabel("Garden canvas")
                 .accessibilityHint("Double tap to plant a seed")
                 .accessibilityAddTraits(.isButton)
                 .accessibilityAction { plant(Int.random(in: 0..<garden.columns), Int.random(in: 0..<garden.rows)) }

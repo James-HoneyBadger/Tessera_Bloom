@@ -1,11 +1,15 @@
-# App Store preparation — version 1.0 (build 1)
-- Name: Pattern Garden (check availability in App Store Connect)
+# App Store preparation — initial version 1.0 draft
+
+Historical initial draft; current App Store Connect metadata and the qualified
+release package take precedence over the proposed values below.
+
+- Name: Tessera Bloom (check availability in App Store Connect)
 - Subtitle: Plant, watch, unwind
 - Category proposal: Entertainment
 - Price proposal: $1.99 one-time (owner to confirm)
 - Keywords: garden,patterns,pixels,relax,creative,colors,play,watch
-- Support URL: https://honeybadgeruniverse.com/
-- Privacy policy: https://github.com/James-HoneyBadger/Pattern_Garden/blob/main/PRIVACY.md
+- Support URL: https://honeybadgeruniverse.com/apps/tessera-bloom/support.html
+- Privacy policy: https://honeybadgeruniverse.com/apps/tessera-bloom/privacy.html
 - Privacy: No data collected, no tracking; review actual App Store Connect questionnaire.
 - No login, ads, subscriptions or in-app purchases.
 - Age rating: complete Apple's questionnaire based on actual app content.
@@ -13,7 +17,7 @@
 - Watch bundle: com.honeybadgeruniverse.patterngarden.watchkitapp
 
 ## Description
-Plant a little pattern and watch it grow. Pattern Garden is a quiet place
+Plant a little pattern and watch it grow. Tessera Bloom is a quiet place
 to play with color, movement and surprising little designs.
 
 Choose a seed and touch or drag across the garden. Pause whenever you like,

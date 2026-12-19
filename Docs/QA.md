@@ -40,3 +40,9 @@
 The store screenshot originals are in Docs/Screenshots. The archive, IPA,
 test results and build logs are retained on the Studio external SSD under
 Build-Cache/PatternGarden. Distribution artifacts are not in public Git.
+
+## Public branding update
+The screenshots in Docs/Screenshots now show the renamed Tessera Bloom
+refinement candidate (captured in simulator QA). They supersede the older
+brand screenshots and are not evidence of a new test of this source branch.
+Historical test results above are preserved.

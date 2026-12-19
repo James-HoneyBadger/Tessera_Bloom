@@ -92,6 +92,6 @@ enum GardenStorage {
     }
     static func save(_ garden: Garden) {
         do { try JSONEncoder().encode(garden).write(to: location(), options: .atomic) }
-        catch { NSLog("Pattern Garden: unable to save local garden") }
+        catch { NSLog("Tessera Bloom: unable to save local garden") }
     }
 }

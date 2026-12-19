@@ -13,6 +13,8 @@ using the PatternGarden scheme on an iOS simulator.
 
 An independent app; [TesseraGrid Lab](https://github.com/James-HoneyBadger/Tessera_Grid_Apple) remains the scientific tool.
 
+[Support](https://honeybadgeruniverse.com/apps/tessera-bloom/support.html) · [Privacy policy](https://honeybadgeruniverse.com/apps/tessera-bloom/privacy.html)
+
 ## Licensing
 
 Original software and project documentation are MIT; artwork and marks are excluded. See [NOTICE.md](NOTICE.md).
