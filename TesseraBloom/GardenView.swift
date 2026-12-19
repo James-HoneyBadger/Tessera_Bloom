@@ -37,6 +37,7 @@ struct GardenView: View {
     @State private var saveTicks = 0
     @State private var showSettings = false
     @State private var lastPlant: Int?
+    @GestureState private var planting = false
     @State private var showClear = false
     @Environment(\.scenePhase) private var scenePhase
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
@@ -48,22 +49,26 @@ struct GardenView: View {
 
     var body: some View {
         GeometryReader { geometry in
-            let wide = geometry.size.width >= 900 && geometry.size.width > geometry.size.height && !typeSize.isAccessibilitySize
+            let landscape = geometry.size.width > geometry.size.height
+            let wide = geometry.size.width >= 550 && landscape && !typeSize.isAccessibilitySize
+            let compact = landscape && geometry.size.height < 500
+            let aspect = CGFloat(garden.columns) / CGFloat(garden.rows)
+            let plotLimit = max(100, geometry.size.height - (compact ? 95 : 140)) * aspect
             let tablet = geometry.size.width >= 700
             ScrollView {
                 VStack(alignment: .leading, spacing: 16) {
-                    header
+                    header(compact: compact)
                     if wide {
-                        HStack(alignment: .top, spacing: 28) {
-                            gardenPlot(maxWidth: min(geometry.size.width * 0.57, 650))
-                            VStack(alignment: .leading, spacing: 20) {
+                        HStack(alignment: .top, spacing: compact ? 16 : 28) {
+                            gardenPlot(maxWidth: min(geometry.size.width * 0.53, min(650, plotLimit)))
+                            VStack(alignment: .leading, spacing: compact ? 10 : 20) {
                                 controls
                                 seedPicker
                             }
-                            .frame(maxWidth: 340)
+                            .frame(maxWidth: compact ? 390 : 340)
                         }
                     } else {
-                        gardenPlot(maxWidth: min(geometry.size.width - 36, tablet ? 760 : 450))
+                        gardenPlot(maxWidth: min(geometry.size.width - 36, min(tablet ? 760 : 450, landscape ? plotLimit : 760)))
                         controls
                         seedPicker
                     }
@@ -78,7 +83,9 @@ struct GardenView: View {
         .foregroundStyle(ink)
         .preferredColorScheme(.light)
         .onReceive(timer) { _ in
-            guard running && scenePhase == .active else { return }
+            // Pause the clock while a finger is planting. A long stroke is one
+            // coherent edit rather than a race with the simulation timer.
+            guard running && scenePhase == .active && lastPlant == nil && !planting else { return }
             ticks += 1
             if ticks >= pace.ticks {
                 ticks = 0
@@ -93,7 +100,10 @@ struct GardenView: View {
         .onAppear { if reduceMotion { running = false } }
         .onChange(of: pace) { _, _ in ticks = 0; saveTicks = 0 }
         .sheet(isPresented: $showSettings) { settings }
-        .onChange(of: scenePhase) { _, phase in if phase != .active { GardenStorage.save(garden) } }
+        .onChange(of: scenePhase) { _, phase in if phase != .active { lastPlant = nil; GardenStorage.save(garden) } }
+        .onChange(of: planting) { _, active in
+            if !active && lastPlant != nil { lastPlant = nil; GardenStorage.save(garden) }
+        }
         .onChange(of: reduceMotion) { _, value in if value { running = false } }
         .confirmationDialog("Start a fresh garden?", isPresented: $showClear, titleVisibility: .visible) {
             Button("Fresh garden") { rememberEdit(); garden = Garden.starter(); lastPlant = nil; GardenStorage.save(garden) }
@@ -102,7 +112,7 @@ struct GardenView: View {
         }
     }
 
-    private var header: some View {
+    private func header(compact: Bool) -> some View {
         VStack(alignment: .leading, spacing: 5) {
             HStack(alignment: .center, spacing: 12) {
                 Text("Tessera Bloom")
@@ -111,10 +121,12 @@ struct GardenView: View {
                 Spacer(minLength: 4)
                 settingsButton
             }
-            Text("Touch the garden to plant a pattern and watch it grow.")
-                .font(.subheadline)
-                .foregroundStyle(ink.opacity(0.78))
-                .fixedSize(horizontal: false, vertical: true)
+            if !compact {
+                Text("Touch the garden to plant a pattern and watch it grow.")
+                    .font(.subheadline)
+                    .foregroundStyle(ink.opacity(0.78))
+                    .fixedSize(horizontal: false, vertical: true)
+            }
         }
     }
 
@@ -156,6 +168,7 @@ struct GardenView: View {
             GeometryReader { proxy in
                 Color.clear.contentShape(Rectangle())
                     .gesture(DragGesture(minimumDistance: 0)
+                        .updating($planting) { _, active, _ in active = true }
                         .onChanged { value in
                             guard proxy.size.width > 0, proxy.size.height > 0,
                                   value.location.x >= 0, value.location.y >= 0,
@@ -184,7 +197,9 @@ struct GardenView: View {
         .accessibilityAddTraits(.isButton)
         .accessibilityAction {
             rememberEdit()
-            garden.plant(seed,x:Int.random(in:0..<garden.columns),y:Int.random(in:0..<garden.rows)); GardenStorage.save(garden)
+            let x = Int.random(in:0..<garden.columns)
+            let y = Int.random(in:0..<garden.rows)
+            garden.plant(seed, x: x, y: y); GardenStorage.save(garden)
         }
     }
 

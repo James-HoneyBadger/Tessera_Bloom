@@ -37,6 +37,17 @@ import Foundation
         }
         for _ in 0..<300 { block.step() }
         precondition(block.age[block.index(3,3)] == 255)
+
+        // Direct planting uses the same toroidal coordinates as the Life engine.
+        // A touch stroke, in contrast, rejects out-of-range screen anchors.
+        var boundsTest = Garden(columns: 8, rows: 8)
+        boundsTest.plant(.bloom, x: -1, y: -1)
+        let wrapped = [(7,6), (0,6), (6,7), (7,7), (7,0)]
+        precondition(boundsTest.population == wrapped.count)
+        precondition(wrapped.allSatisfy { boundsTest.cells[boundsTest.index($0.0,$0.1)] })
+        var equivalent = Garden(columns: 8, rows: 8)
+        equivalent.plant(.bloom, x: 7, y: 7)
+        precondition(boundsTest.cells == equivalent.cells && boundsTest.age == equivalent.age)
         precondition(Garden.starter().population > 0)
         let saved = try! JSONEncoder().encode(block)
         precondition(GardenStorage.decode(saved, columns: 8, rows: 8)?.cells == block.cells)
@@ -48,6 +59,9 @@ import Foundation
         let islandCells = island.cells
         for _ in 0..<10 { island.step() }
         precondition(island.cells == islandCells)
+        let matureAges = island.age
+        island.plant(.island, x: 4, y: 4)
+        precondition(island.cells == islandCells && island.age == matureAges)
         var ripple = Garden(columns: 12, rows: 12)
         ripple.plant(.ripple, x: 4, y: 4)
         let rippleCells = ripple.cells

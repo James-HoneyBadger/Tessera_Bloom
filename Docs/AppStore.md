@@ -2,7 +2,7 @@
 - Name: Tessera Bloom (check availability in App Store Connect)
 - Subtitle: Plant, watch, unwind
 - Category proposal: Entertainment
-- Price proposal: $1.99 one-time (owner to confirm)
+- Price: $2.99 one-time (owner approved)
 - Keywords: garden,patterns,pixels,relax,creative,colors,play,watch
 - Support URL: https://honeybadgeruniverse.com/
 - Privacy policy: https://github.com/James-HoneyBadger/Tessera_Bloom/blob/main/PRIVACY.md
@@ -28,3 +28,6 @@ then tap or drag in the garden. Pause, resume, undo, or choose New garden.
 The settings control adjusts the growth pace and color palette.
 On Apple Watch, tap the garden to plant a seed; use the two buttons
 to pause/resume and start fresh. Gardens are saved locally and independently.
+
+## Qualification and upload package
+Release candidate 1.0 build 2 has an Apple Distribution-signed IPA and genuine iPhone 6.9-inch, iPad 13-inch and Watch 46 mm screenshot JPEGs. See QA.md for exact scope and remaining checks. Keep previous build 1 separate; do not submit it accidentally. The latest package has not been uploaded.

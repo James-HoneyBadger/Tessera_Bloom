@@ -57,3 +57,13 @@ Build-Cache/PatternGarden. Distribution artifacts are not in public Git.
 - Docs/Screenshots replaced with new simulator captures, not store marketing
   composites. Physical-device, rotation, accessibility and App Store
   qualification remain open for this build. No archive, upload or submission.
+
+## 2026-12-18 — App Store qualification, 1.0 build 2
+- Independent local oracle: 880,896 matching cell/age comparisons, including exhaustive 3x3, 4x3 and 3x4 states and randomized app-size 40x48 and 24x14 grids.
+- Legacy PatternGarden commit b8f3eb5 generated actual-format phone and Watch fixtures; both loaded, matched independent progression and re-encoded.
+- Final iPhone and iPad simulator suites: 3/3 each, including long stroke, rotation, Undo, relaunch and preferences. Initial iPhone landscape test failed; compact two-column landscape layout fixed it, and both full suites subsequently passed. Gesture cancellation/backgrounding now clears the planting state.
+- Watch simulator Release build, installation, launch and visible garden confirmed. Physical Watch touch, physical iPhone hands-on and full VoiceOver validation remain outstanding; earlier Watch launch is historical.
+- Final device archive succeeded; App Store Connect export initially failed due to conflicting rsync on PATH; retry with system-only PATH succeeded. IPA zip integrity, both Apple Distribution signatures, embedded IDs, version/build, minimum OS and privacy manifests verified. No upload or App Review submission.
+- Genuine simulator screenshots captured at 1320x2868 (iPhone 6.9-inch), 2064x2752 (iPad 13-inch), and 416x496 (Watch 46 mm), converted to JPEG without resizing/alpha. Original PNGs retained in local evidence.
+- Dynamic Type largest accessibility size screenshot visually reviewed, not a complete accessibility interaction qualification.
+- Store record, age rating, privacy questionnaire, metadata entry and Apple server-side processing remain to be completed in App Store Connect.

@@ -79,6 +79,7 @@ struct WatchGardenView: View {
     }
     private func plant(_ x: Int, _ y: Int) {
         garden.plant(.bloom, x: x, y: y)
+        saveTicks = 0
         GardenStorage.save(garden)
     }
 }

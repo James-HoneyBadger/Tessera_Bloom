@@ -36,7 +36,11 @@ struct Garden: Codable {
         age[i] = alive ? 1 : 0
     }
     mutating func plant(_ seed: Seed, x: Int, y: Int) {
-        for (dx,dy) in seed.offsets { set(x+dx,y+dy) }
+        // Planting into an existing pattern does not make living cells young again.
+        for (dx,dy) in seed.offsets {
+            let ix = index(x+dx, y+dy)
+            if !cells[ix] { set(x+dx, y+dy) }
+        }
     }
     // Fill the gaps between touch samples without changing the seed or Life rule.
     mutating func plantStroke(_ seed: Seed, fromX: Int, fromY: Int, toX: Int, toY: Int) {
