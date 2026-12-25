@@ -18,3 +18,5 @@ An independent app; [TesseraGrid Lab](https://github.com/James-HoneyBadger/Tesse
 ## Licensing
 
 Original software and project documentation are MIT; artwork and marks are excluded. See [NOTICE.md](NOTICE.md).
+
+Maintained by James Temple as a personal project; existing copyright and third-party license notices remain in effect.
