@@ -1,7 +1,14 @@
 name: Garden engine regression
 on:
   push:
+    branches: [main]
   pull_request:
+  workflow_dispatch:
+concurrency:
+  # Cancel stale PR validation; never cancel a main, scheduled or manual run.
+  group: ${{ github.workflow }}-${{ github.event_name == 'pull_request' && github.ref || github.run_id }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 jobs:
   engine:
     runs-on: macos-latest
