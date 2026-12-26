@@ -1,5 +1,9 @@
 # Tessera Bloom
 
+<!-- hbu-portfolio-badges -->
+[![Engine](https://github.com/James-HoneyBadger/Tessera_Bloom/actions/workflows/engine.yml/badge.svg?branch=main)](https://github.com/James-HoneyBadger/Tessera_Bloom/actions/workflows/engine.yml) [![License](https://img.shields.io/github/license/James-HoneyBadger/Tessera_Bloom)](https://github.com/James-HoneyBadger/Tessera_Bloom/blob/main/LICENSE)
+<!-- /hbu-portfolio-badges -->
+
 A little garden of living patterns for iPhone, iPad and Apple Watch. Choose a
 seed, touch the garden and see what grows. Pause when you like or start fresh.
 
